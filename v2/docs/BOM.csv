@@ -1,0 +1,17 @@
+Qty,References,Value,Footprint,Description
+1,B1,RB1A module,RB1A_MOD,Bridge rectifier module
+1,C1,1000uF 50V,E5-13,"Electrolytic capacitor 50 V, 13 mm dia, 5 mm pitch"
+2,C2 C3,100nF,C025-025X050,"Ceramic capacitor, 2.5 mm pitch"
+1,C4,22uF,"E2,5-5","Electrolytic capacitor, 5 mm dia"
+1,D1,1N4007,DO41-10,"Flyback diode, DO-41"
+1,IC1,LD1117V33,TO220L1,"LD1117V33 3.3 V regulator, TO-220"
+1,IC2,LM7805,78XXS,"LM7805 5 V regulator, TO-220"
+1,K1,G5LE,G5LE,"Relay Omron G5LE, 5 V coil"
+1,K2,G2R,G2R,"Relay Omron G2R, coil for the status signal (24 V)"
+1,Q1,DS18B20,TO92,"DS18B20 temperature sensor, TO-92"
+3,R1 R4 R7,2k2,0207/10,"Resistor 1/4 W, axial 10 mm pitch"
+5,R2 R3 R5 R6 R8,10k,0207/10,"Resistor 1/4 W, axial 10 mm pitch"
+1,T1,BC337,TO92-CBE,"BC337 NPN transistor, TO-92"
+1,U1,ESP-12E,ESP12Q,ESP-12E WiFi module
+2,X1 X3,AK500,AK500/2,"Screw terminal 2 way, 5 mm"
+1,X2,AK500,AK500/3,"Screw terminal 3 way, 5 mm"

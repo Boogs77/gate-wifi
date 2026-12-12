@@ -1,0 +1,115 @@
+# ESPHome firmware of the WiFi gate controller.
+# Copy of the configuration running on the gate in December 2026; secrets and
+# network addresses replaced. Pins are the same on the 2021 board and on V2.
+esphome:
+  name: wifigatecontrol
+
+esp8266:
+  board: esp12e
+
+wifi:
+  ssid: !secret ssid
+  password: !secret wifi_pwd
+
+  # Fallback hotspot (captive portal) in case the WiFi connection fails
+  ap:
+    ssid: "Wifi Gate Control"
+    password: !secret ap_password
+
+  # Optional fixed address
+  # manual_ip:
+  #   static_ip: 192.168.x.x
+  #   gateway: 192.168.x.1
+  #   subnet: 255.255.255.0
+
+captive_portal:
+
+logger:
+
+# Home Assistant API
+api:
+
+ota:
+  platform: esphome
+
+web_server:
+  port: 80
+  version: 3
+  js_include: dark.js
+  ota: false
+  auth:
+    type: digest
+    username: !secret web_username
+    password: !secret web_password
+  sorting_groups:
+    - id: group_main
+      name: "Cancello"
+      sorting_weight: 10
+    - id: group_env
+      name: "Ambiente"
+      sorting_weight: 20
+    - id: group_diag
+      name: "Diagnostica"
+      sorting_weight: 90
+
+button:
+  - platform: restart
+    name: "Riavvia"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 90
+
+# DS18B20 temperature sensor (Q1)
+one_wire:
+  - platform: gpio
+    pin: GPIO13
+
+sensor:
+  - platform: dallas_temp
+    # Each DS18B20 has its own address: replace it with the one of your sensor
+    # (it is printed in the ESPHome log at boot).
+    address: 0x4000000c54002728
+    name: "Gate Control Temperature"
+    web_server:
+      sorting_group_id: group_env
+      sorting_weight: 10
+  - platform: wifi_signal
+    name: "Gate Control WiFi Signal Sensor"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 10
+    update_interval: 60s
+  - platform: uptime
+    name: "Gate Control Uptime Sensor"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 20
+
+switch:
+  # Open / close command: relay K1, pulsed
+  - platform: gpio
+    name: "Gate"
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 10
+    pin: GPIO12
+    id: relay
+    icon: mdi:gate
+    on_turn_on:
+      - delay: 750ms
+      - switch.turn_off: relay
+
+binary_sensor:
+  # Gate status: relay K2
+  - platform: gpio
+    pin: GPIO14
+    name: "Door Gate"
+    web_server:
+      sorting_group_id: group_main
+      sorting_weight: 20
+    device_class: garage_door
+  - platform: status
+    name: "Gate Control Status Sensor"
+    web_server:
+      sorting_group_id: group_diag
+      sorting_weight: 30
