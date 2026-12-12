@@ -10,3 +10,5 @@ board and on rev. 02. This copy has not been compiled separately.
    Later updates go over WiFi.
 
 `dark.js` forces the dark theme of the ESPHome web page.
+
+Licensed under the [MIT license](LICENSE).

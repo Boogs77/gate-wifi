@@ -33,3 +33,12 @@ integrated in Home Assistant.
 - The CAME ZA3 manual is kept out of the repository (copyright of the manufacturer).
 - GPS data has been removed from the photos and local paths from the drawings. Check any file
   added later: the repository is public.
+
+## License
+
+Copyright (c) 2021-2026 Boogs77
+
+| What | License |
+|---|---|
+| Hardware: schematics, boards, Gerber, BOM, 3D model, drawings, photos (and the documentation) | [CERN-OHL-P-2.0](LICENSE) |
+| Firmware configuration and `dark.js` in `v2/esphome/` | [MIT](v2/esphome/LICENSE) |

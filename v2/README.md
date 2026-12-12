@@ -55,3 +55,7 @@ they were, through-hole parts only, all on the top side.
   then update over WiFi.
 - **Check the K2 coil voltage** against the status signal of your gate unit before buying it.
 - The 3D component bodies use nominal datasheet sizes, not measured parts.
+
+## License
+
+Hardware: [CERN-OHL-P-2.0](../LICENSE). Firmware in `esphome/`: [MIT](esphome/LICENSE).

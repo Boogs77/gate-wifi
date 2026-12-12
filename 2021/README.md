@@ -21,3 +21,5 @@ The installed board works, so these were presumably corrected by hand during ass
 drawings do not record it.
 
 There is no photo of the assembled board.
+
+Licensed under [CERN-OHL-P-2.0](../LICENSE).
