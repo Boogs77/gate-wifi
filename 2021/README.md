@@ -23,3 +23,5 @@ drawings do not record it.
 There is no photo of the assembled board.
 
 Licensed under [CERN-OHL-P-2.0](../LICENSE).
+
+These files were first published in [esp-wifi-gate](https://github.com/Boogs77/esp-wifi-gate) (2023), now archived.
