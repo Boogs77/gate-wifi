@@ -32,4 +32,4 @@ integrated in Home Assistant.
 
 - The CAME ZA3 manual is kept out of the repository (copyright of the manufacturer).
 - GPS data has been removed from the photos and local paths from the drawings. Check any file
-  added later before making the repository public.
+  added later: the repository is public.
