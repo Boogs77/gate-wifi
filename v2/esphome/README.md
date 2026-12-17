@@ -9,6 +9,9 @@ board and on rev. 02. This copy has not been compiled separately.
 3. First flash over serial on the bare module: `esphome run wifi_gate_control.yaml`.
    Later updates go over WiFi.
 
+The native API is encrypted, OTA updates ask for a password and the web page asks for a login,
+with firmware upload from the page disabled.
+
 `dark.js` forces the dark theme of the ESPHome web page.
 
 Licensed under the [MIT license](LICENSE).

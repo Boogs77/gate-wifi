@@ -26,7 +26,7 @@ flowchart LR
 - **Status.** The gate unit powers the coil of a second relay, so the board reads the state
   without sharing any signal with it.
 - **Power.** Taken from the gate unit (24 VAC).
-- **Network.** ESPHome firmware: Home Assistant API, a password-protected web page on the board,
+- **Network.** ESPHome firmware: encrypted Home Assistant API, password-protected OTA updates, a password-protected web page on the board,
   updates over WiFi.
 
 ## The board
